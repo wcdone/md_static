@@ -1,406 +1,143 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<!doctype html>
-<html lang="ru">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-		<meta
-			name="description"
-			content="ООО МКК «МАНИДЭЙ» — информационный сайт после исключения из государственного реестра МФО. Способы погашения займа, документы, реквизиты и контакты."
-		/>
-		<title>ООО МКК «МАНИДЭЙ» — информация для заёмщиков</title>
-		<style>
-			:root {
-				--bg: #f4f5f7;
-				--surface: #ffffff;
-				--text: #1c2733;
-				--muted: #5b6b7c;
-				--border: #dde3ea;
-				--accent: #0b5cad;
-				--accent-dark: #084a8f;
-				--warn-bg: #fff6e5;
-				--warn-border: #f0c46b;
-				--warn-text: #7a5310;
-				--radius: 10px;
-			}
-			* {
-				box-sizing: border-box;
-			}
-			html {
-				scroll-behavior: smooth;
-				scroll-padding-top: 72px;
-			}
-			body {
-				margin: 0;
-				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-					"Helvetica Neue", Arial, sans-serif;
-				background: var(--bg);
-				color: var(--text);
-				line-height: 1.55;
-				font-size: 16px;
-			}
-			a {
-				color: var(--accent);
-			}
-			.wrap {
-				max-width: 960px;
-				margin: 0 auto;
-				padding: 0 16px;
-			}
+<BaseLayout
+	nav={[
+		{ href: "#notice", label: "Уведомление" },
+		{ href: "/how-to-pay-off", label: "Погашение" },
+		{ href: "https://lk.moneyday.su", label: "Личный кабинет" },
+		{ href: "#docs", label: "Документы" },
+		{ href: "#contacts", label: "Контакты" },
+	]}
+>
+	<!-- 1. Уведомление об исключении -->
+	<section id="notice" class="notice" aria-label="Уведомление об исключении из реестра">
+		<span class="tag">Уведомление</span>
+		<h1>Уважаемые клиенты!</h1>
+		<p>
+			Мы приняли решение выйти из государственного реестра микрофинансовых организаций
+			и подали соответствующее заявление в Банк России. 24 декабря 2026 года Банк России
+			исключил ООО МКК «МД» из реестра (приказ № ОД-2351).
+		</p>
+		<p>
+			<strong>Сейчас мы не выдаём новые займы.</strong> Если у вас уже есть заём, условия
+			вашего договора остаются прежними. При необходимости вы можете продлить срок возврата
+			займа в личном кабинете.
+		</p>
+		<p>
+			Мы рассчитываем, что уже совсем скоро вы снова сможете оформить заём на сайте MoneyDay.
+			Подробностями поделимся в ближайшее время.
+		</p>
+		<p><strong>Команда MoneyDay</strong></p>
+	</section>
 
-			/* Шапка */
-			header.site {
-				position: sticky;
-				top: 0;
-				z-index: 10;
-				background: var(--surface);
-				border-bottom: 1px solid var(--border);
-			}
-			header.site .bar {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				gap: 12px;
-				padding: 12px 0;
-			}
-			header.site .name {
-				font-weight: 700;
-				font-size: 1.05rem;
-				line-height: 1.25;
-			}
-			nav.top {
-				display: flex;
-				gap: 14px;
-				flex-wrap: wrap;
-				font-size: 0.9rem;
-			}
-			nav.top a {
-				text-decoration: none;
-				color: var(--muted);
-				white-space: nowrap;
-			}
-			nav.top a:hover {
-				color: var(--accent);
-			}
+	<!-- 2. Способы погашения займа (ссылка) -->
+	<section class="block" aria-label="Способы погашения займа">
+		<h2>Способы погашения займа</h2>
+		<p>
+			Погасить займ можно в личном кабинете, в офисе компании и через
+			отделение Почты РФ. Подробнее на отдельной странице:
+		</p>
+		<p>
+			<a class="btn" href="/how-to-pay-off">Способы погашения займа</a>
+		</p>
+	</section>
 
-			main {
-				padding: 24px 0 48px;
-			}
+	<!-- 3. Вход в личный кабинет (только в шапке) -->
 
-			/* Блоки */
-			section.block {
-				background: var(--surface);
-				border: 1px solid var(--border);
-				border-radius: var(--radius);
-				padding: 22px 22px;
-				margin-bottom: 20px;
-			}
-			section.block h2 {
-				margin: 0 0 14px;
-				font-size: 1.3rem;
-				line-height: 1.3;
-			}
-			section.block h3 {
-				font-size: 1.02rem;
-				margin: 16px 0 8px;
-			}
-			section.block p {
-				margin: 0 0 10px;
-			}
-			section.block ul,
-			section.block ol {
-				margin: 0 0 10px;
-				padding-left: 20px;
-			}
-			section.block li {
-				margin-bottom: 6px;
-			}
+	<!-- 4. Документы -->
+	<section id="docs" class="block" aria-label="Документы">
+		<h2>Документы</h2>
 
-			/* Уведомление */
-			.notice {
-				background: var(--warn-bg);
-				border: 1px solid var(--warn-border);
-				border-radius: var(--radius);
-				padding: 22px;
-				margin-bottom: 20px;
-			}
-			.notice .tag {
-				display: inline-block;
-				font-size: 0.78rem;
-				font-weight: 700;
-				letter-spacing: 0.04em;
-				text-transform: uppercase;
-				color: var(--warn-text);
-				border: 1px solid var(--warn-border);
-				border-radius: 6px;
-				padding: 3px 8px;
-				margin-bottom: 10px;
-				background: #fff;
-			}
-			.notice h1 {
-				margin: 0 0 12px;
-				font-size: 1.45rem;
-				line-height: 1.3;
-			}
-			.notice .date {
-				font-weight: 600;
-			}
+		<h3>Документы ООО МКК «МД»</h3>
+		<ol>
+			<li><a href="https://moneyday.su/storage/media/521878/svidetelstvo_o_postanovke_na_uchet_v_nalogovom_organe.pdf" target="_blank" rel="noopener">Свидетельство о постановке на учет в налоговом органе</a></li>
+			<li><a href="https://moneyday.su/storage/media/37/svidetelstvo_na_tovarnyy_znak.pdf" target="_blank" rel="noopener">Свидетельство на товарный знак</a></li>
+			<li><a href="https://moneyday.su/storage/media/41/ustav_ooo_mkk_md.pdf" target="_blank" rel="noopener">Устав ООО МКК МД</a></li>
+		</ol>
 
-			table.props {
-				width: 100%;
-				border-collapse: collapse;
-				font-size: 0.95rem;
-			}
-			table.props td,
-			table.props th {
-				text-align: left;
-				padding: 8px 10px;
-				border-bottom: 1px solid var(--border);
-				vertical-align: top;
-			}
-			table.props tr:last-child td {
-				border-bottom: none;
-			}
-			table.props td:first-child {
-				color: var(--muted);
-				width: 42%;
-			}
+		<h3>Архив</h3>
+		<ol>
+			<li><a href="https://moneyday.su/storage/media/36/svidetelstvo_o_vnesenii_svedeniy_v_gosudarstvennyy_reestr_mfo.pdf" target="_blank" rel="noopener">Свидетельство о внесении сведений в государственный реестр МФО</a></li>
+			<li><a href="https://moneyday.su/storage/media/34/svidetelstvo_o_chlenstve_v_sro.pdf" target="_blank" rel="noopener">Свидетельство о членстве в СРО</a></li>
+			<li><a href="https://moneyday.su/storage/media/187/spisok_uchastnikov_i_lits_pod_kontrolem_ili_znachitelnym_vliyaniem_kotoryh_nahoditsya_ooo_mkk_md.pdf" target="_blank" rel="noopener">Список участников и лиц, под контролем или значительным влиянием которых находится ООО МКК МД</a></li>
+			<li><a href="https://moneyday.su/storage/media/32/shema_vzaimosvyazi_mkk_i_lits_okazyvayuschih_suschestvennoe_pryamoe_ili_kosvennoe_vliyanie_na_resheniya_prinimaemye_organizatsiyami_upravleniya_ooo_mkk_md.doc" target="_blank" rel="noopener">Схема взаимосвязи МКК и лиц, оказывающих существенное (прямое или косвенное) влияние на решения, принимаемые организациями управления ООО МКК МД</a></li>
+			<li><a href="https://moneyday.su/storage/media/185/svedeniya_ob_uchreditelyah_ooo_mkk_md.pdf" target="_blank" rel="noopener">Сведения об учредителях ООО МКК МД</a></li>
+			<li><a href="https://moneyday.su/storage/media/994019/informatsiya_ob_usloviyah_predostavleniya_ispolzovaniya_i_vozvrata_potrebitelskogo_zayma_ot_01072026g.pdf" target="_blank" rel="noopener">Информация об условиях предоставления, использования и возврата потребительского займа от 01.07.2026г.</a></li>
+			<li><a href="https://moneyday.su/storage/media/1080448/prilozhenie_k_informatsii_ob_usloviyah_predostavleniya_zaymov_psk_ot_01072026g.pdf" target="_blank" rel="noopener">Приложение к информации об условиях предоставления займов (ПСК) от 01.07.2026г</a></li>
+			<li><a href="https://moneyday.su/storage/media/545473/pravila_predostavleniya_zaymov_ot_10042025.pdf" target="_blank" rel="noopener">Правила предоставления займов от 10.04.2025</a></li>
+			<li><a href="https://moneyday.su/storage/media/842278/informatsiya_o_poryadke_predostavleniya_finansovyh_uslug_ot_01042026.pdf" target="_blank" rel="noopener">Информация о порядке предоставления финансовых услуг от 01.04.2026</a></li>
+			<li><a href="https://moneyday.su/storage/media/125862/trebovaniya_i_rekomendatsii_k_soderzhaniyu_obraschenii_poluchatelei_finansovyh_uslug_red_01072024_g.pdf" target="_blank" rel="noopener">Требования и рекомендации к содержанию обращений получателей финансовых услуг, ред. 01.07.2024 г.</a></li>
+			<li><a href="https://moneyday.su/storage/media/52/informatsiya_o_prave_potrebiteley_finansovyh_uslug_na_napravlenie_obrascheniya_finansovomu_upolnomochennomu.doc" target="_blank" rel="noopener">Информация о праве потребителей финансовых услуг на направление обращения финансовому уполномоченному</a></li>
+			<li><a href="https://moneyday.su/storage/media/40/polozhenie_ob_antikorruptsionnoy_politike.pdf" target="_blank" rel="noopener">Положение об антикоррупционной политике</a></li>
+			<li><a href="https://moneyday.su/storage/media/172/politika_konfidentsialnosti.pdf" target="_blank" rel="noopener">Политика конфиденциальности</a></li>
+			<li><a href="https://moneyday.su/storage/media/1279050/obschie_usloviya_dogovora_potrebitelskogo_zayma_s_limitom_kreditovaniya_01112026.pdf" target="_blank" rel="noopener">Общие условия договора потребительского займа с лимитом кредитования 01.11.2026</a></li>
+			<li><a href="https://moneyday.su/storage/media/173/politika_v_otnoshenii_obrabotki_personalnyh_dannyh.pdf" target="_blank" rel="noopener">Политика в отношении обработки персональных данных</a></li>
+			<li><a href="https://moneyday.su/storage/media/1279042/obschie_usloviya_dogovora_zayma_dlya_platelschikov_naloga_na_professionalnyy_dohod_01112026.pdf" target="_blank" rel="noopener">Общие условия договора займа для плательщиков налога на профессиональный доход 01.11.2026</a></li>
+			<li><a href="https://moneyday.su/storage/media/1279041/obschie_usloviya_dogovora_potrebitelskogo_zayma_01112026.pdf" target="_blank" rel="noopener">Общие условия договора потребительского займа 01.11.2026</a></li>
+			<li><a href="https://moneyday.su/storage/media/842270/informatsiya_ob_usloviyah_predostavleniya_ispolzovaniya_i_vozvrata_potrebitelskogo_zayma_ot_01042026g.pdf" target="_blank" rel="noopener">Информация об условиях предоставления, использования и возврата потребительского займа от 01.04.2026г.</a></li>
+			<li><a href="https://moneyday.su/storage/media/842274/prilozhenie_k_informatsii_ob_usloviyah_predostavleniya_psk_ot_01042026.pdf" target="_blank" rel="noopener">Приложение к информации об условиях предоставления (ПСК) от 01.04.2026</a></li>
+			<li><a href="https://moneyday.su/storage/media/602238/informatsiya_ob_usloviyah_predostavleniya_ispolzovaniya_i_vozvrata_potrebitelskogo_zayma_ot_26112025g.pdf" target="_blank" rel="noopener">Информация об условиях предоставления, использования и возврата потребительского займа от 26.11.2025г.</a></li>
+			<li><a href="https://moneyday.su/storage/media/545493/informatsiya_ob_usloviyah_predostavleniya_ispolzovaniya_i_vozvrata_potrebitelskogo_zayma.pdf" target="_blank" rel="noopener">Информация об условиях предоставления, использования и возврата потребительского займа</a></li>
+			<li><a href="https://moneyday.su/storage/media/767010/obschie_usloviya_dogovora_zayma_dlya_platelschikov_naloga_na_professionalnyy_dohod_ot_230326.pdf" target="_blank" rel="noopener">Общие условия договора займа для плательщиков налога на профессиональный доход от 23.03.26</a></li>
+			<li><a href="https://moneyday.su/storage/media/188000/obrazets_dogovora_mikrozayma.doc" target="_blank" rel="noopener">Образец договора микрозайма 05.09.2024</a></li>
+			<li><a href="https://moneyday.su/storage/media/580154/obschie_usloviya_dogovora_potrebitelskogo_zayma_ot_26112025.pdf" target="_blank" rel="noopener">Общие условия договора потребительского займа от 26.11.2025</a></li>
+			<li><a href="https://moneyday.su/storage/media/371854/informatsiya_o_poryadke_predostavleniya_finansovyh_uslug_ot_10042025.pdf" target="_blank" rel="noopener">Информация о порядке предоставления финансовых услуг от 10.04.2025</a></li>
+			<li><a href="https://moneyday.su/storage/media/767011/obschie_usloviya_dogovora_zayma_ot_23032026.pdf" target="_blank" rel="noopener">Общие условия договора займа от 23.03.2026</a></li>
+			<li><a href="https://moneyday.su/storage/media/460938/obschie_usloviya_dogovora_potrebitelskogo_zayma_red_01072025.pdf" target="_blank" rel="noopener">Общие условия договора потребительского займа, 02.07.2025</a></li>
+			<li><a href="https://moneyday.su/storage/media/101803/informatsiya_ob_usloviyah_predostavleniya_ispolzovaniya_i_vozvrata_potrebitelskogo_zayma_03052024_g.pdf" target="_blank" rel="noopener">Информация об условиях предоставления, использования и возврата потребительского займа, 03.05.2024 г.</a></li>
+			<li><a href="https://moneyday.su/storage/media/1215610/obschie_usloviya_dogovora_s_limitom_kreditovaniya.pdf" target="_blank" rel="noopener">Общие условия договора с лимитом кредитования</a></li>
+			<li><a href="https://moneyday.su/storage/media/602237/informatsiya_o_poryadke_predostavleniya_finansovyh_uslug_ot_26112025.pdf" target="_blank" rel="noopener">Информация о порядке предоставления финансовых услуг от 26.11.2025</a></li>
+			<li><a href="https://moneyday.su/storage/media/268831/pamyatka_po_kreditnym_kanikulam_voennosluzhaschim_i_chlenam_ih_semey_13012025.pdf" target="_blank" rel="noopener">Памятка по кредитным каникулам военнослужащим и членам их семей 13.01.2025</a></li>
+			<li><a href="https://moneyday.su/storage/media/20692/arhivnye_redaktsii_dokumentov_ch1.7z" target="_blank" rel="noopener">Архивные редакции документов ч.1</a></li>
+			<li><a href="https://moneyday.su/storage/media/20691/arhivnye_redaktsii_dokumentov_ch2.7z" target="_blank" rel="noopener">Архивные редакции документов ч.2</a></li>
+			<li><a href="https://moneyday.su/storage/media/61055/arhivnye_redaktsii_dokumentov_ch3.zip" target="_blank" rel="noopener">Архивные редакции документов ч.3</a></li>
+			<li><a href="https://moneyday.su/storage/media/125867/arhivnye_redaktsii_dokumentov_ch4.zip" target="_blank" rel="noopener">Архивные редакции документов ч.4</a></li>
+			<li><a href="https://moneyday.su/storage/media/187974/arhivnye_dokumenty_ch5.zip" target="_blank" rel="noopener">Архивные документы ч.5</a></li>
+			<li><a href="https://moneyday.su/storage/media/470320/arhivnye_dokumenty_ch6.zip" target="_blank" rel="noopener">Архивные документы ч.6</a></li>
+			<li><a href="https://moneyday.su/storage/media/461133/arhivnye_dokumenty_ch7.zip" target="_blank" rel="noopener">Архивные документы ч.7</a></li>
+		</ol>
+	</section>
 
-			/* Кнопки-ссылки */
-			a.btn {
-				display: inline-block;
-				font-weight: 600;
-				text-decoration: none;
-				border: 1px solid var(--accent);
-				background: var(--accent);
-				color: #fff;
-				border-radius: 8px;
-				padding: 10px 18px;
-				transition: background 0.15s;
-			}
-			a.btn:hover {
-				background: var(--accent-dark);
-			}
-			.note {
-				font-size: 0.85rem;
-				color: var(--muted);
-			}
+	<!-- 5. Реквизиты и контакты -->
+	<section id="contacts" class="block" aria-label="Реквизиты и контакты">
+		<h2>Реквизиты и контакты</h2>
+		<table class="props">
+			<tbody>
+				<tr><td>Полное наименование</td><td>Общество с ограниченной ответственностью Микрокредитная компания «МАНИДЭЙ»</td></tr>
+				<tr><td>Сокращённое наименование</td><td>ООО МКК «МД»</td></tr>
+				<tr><td>ИНН / ОГРН / КПП / ОКПО</td><td>4205387412 · 1204200002412 · 420501001 · 43451204</td></tr>
+				<tr><td>Рег. № в реестре МФО</td><td>2004132009566 (внесена 20.03.2020)</td></tr>
+				<tr><td>Юридический адрес</td><td>650000, Кемеровская обл. — Кузбасс, г. Кемерово, ул. 50 лет Октября, стр. 11, офис 7</td></tr>
+				<tr><td>Генеральный директор</td><td>Стержанов Алексей Евгеньевич (с 10.02.2020)</td></tr>
+				<tr><td>Телефон</td><td>8 (800) 700-11-05</td></tr>
+				<tr><td>Email</td><td>call@moneyday.su</td></tr>
+				<tr><td>Банк</td><td>ПАО «Сбербанк России»</td></tr>
+				<tr><td>БИК / р/с / кор/с</td><td>043207612 · 40701810726000000193 · 30101810200000000612</td></tr>
+				<tr><td>СРО</td><td>Союз «Микрофинансовый Альянс „Институты развития малого и среднего бизнеса“», № 05 20 041 42 1354 от 28.05.2020</td></tr>
+			</tbody>
+		</table>
+	</section>
 
-			footer.site {
-				border-top: 1px solid var(--border);
-				padding: 20px 0 32px;
-				font-size: 0.85rem;
-				color: var(--muted);
-			}
-			footer.site .disclaimer {
-				margin-bottom: 8px;
-			}
-		</style>
-	</head>
-	<body>
-		<header class="site">
-			<div class="wrap bar">
-				<div class="name">ООО МКК «МАНИДЭЙ»</div>
-				<nav class="top" aria-label="Навигация по странице">
-					<a href="#notice">Уведомление</a>
-					<a href="#repay">Погашение</a>
-					<a href="#lk">Личный кабинет</a>
-					<a href="#docs">Документы</a>
-					<a href="#contacts">Контакты</a>
-				</nav>
-			</div>
-		</header>
-
-		<main>
-			<div class="wrap">
-				<!-- 1. Уведомление об исключении -->
-				<section id="notice" class="notice" aria-label="Уведомление об исключении из реестра">
-					<span class="tag">Уведомление</span>
-					<h1>Об исключении из государственного реестра микрофинансовых организаций</h1>
-					<p>
-						Общество с ограниченной ответственностью Микрокредитная компания
-						«МАНИДЭЙ» самостоятельно подало заявление об исключении сведений
-						о себе из государственного реестра микрофинансовых организаций.
-					</p>
-					<p>
-						<span class="date">24.12.2026</span> Банк России на основании
-						заявления принял решение исключить сведения об ООО МКК «МАНИДЭЙ»
-						(ОГРН 1204200002412) из государственного реестра МФО.
-					</p>
-					<p>
-						Решение Банка России опубликовано на официальном сайте Центрального
-						банка в разделе «Решения Банка России»:
-						<a href="https://cbr.ru/" rel="noopener" target="_blank">cbr.ru</a>.
-					</p>
-					<h3>Справочно: цепочка решений Банка России</h3>
-					<ul>
-						<li><strong>03.12.2026</strong> — предписание № 44-4-2/9031 об ограничении выдачи займов с 05.12.2026;</li>
-						<li><strong>15.12.2026</strong> — предписание отменено;</li>
-						<li><strong>24.12.2026</strong> — исключение из реестра по заявлению организации.</li>
-					</ul>
-				</section>
-
-				<!-- 2. Способы погашения займа -->
-				<section id="repay" class="block" aria-label="Способы погашения займа">
-					<h2>Способы погашения займа</h2>
-
-					<h3>В личном кабинете</h3>
-					<p>
-						Перейдите в личный кабинет, введите номер телефона и дату рождения.
-						Оплачивайте с вашей банковской карты.
-					</p>
-
-					<h3>В офисе компании</h3>
-					<p>
-						Через кассу в ближайшем офисе компании (по займам, выданным наличными).
-						Для оплаты нужен только номер договора и паспорт. Без комиссии, мгновенное зачисление.
-					</p>
-
-					<h3>Отделение Почты РФ</h3>
-					<p>
-						Скачайте и заполните бланк, оплатите через отделение Почты РФ, затем
-						отправьте письмо на <a href="mailto:call@moneyday.su">call@moneyday.su</a>:
-					</p>
-					<ul>
-						<li>квитанцию об оплате;</li>
-						<li>ФИО заёмщика;</li>
-						<li>№ договора займа;</li>
-						<li>дату получения займа.</li>
-					</ul>
-
-					<h3>Досрочное погашение</h3>
-					<p>Досрочное погашение — без штрафов и комиссий со стороны Общества.</p>
-
-					<p class="note">
-						Без комиссии погасить займ можно в любом офисе компании и в отделении
-						Почты России по специальному бланку. При оплате через терминалы, банковским
-						переводом, в мобильном приложении и в личном кабинете может взиматься
-						комиссия платёжной системы. Оплаты через сайт и офисы MoneyDay зачисляются
-						моментально; банковский перевод — до пяти рабочих дней.
-					</p>
-				</section>
-
-				<!-- 3. Вход в личный кабинет -->
-				<section id="lk" class="block" aria-label="Вход в личный кабинет">
-					<h2>Вход в личный кабинет</h2>
-					<p>Вход в личный кабинет осуществляется по ссылке:</p>
-					<p>
-						<a class="btn" href="https://lk.moneyday.su" rel="noopener" target="_blank">
-							Перейти в личный кабинет
-						</a>
-					</p>
-				</section>
-
-				<!-- 4. Документы -->
-				<section id="docs" class="block" aria-label="Документы">
-					<h2>Документы</h2>
-
-					<h3>Документы ООО МКК «МД»</h3>
-					<ol>
-						<li><a href="https://moneyday.su/storage/media/521878/svidetelstvo_o_postanovke_na_uchet_v_nalogovom_organe.pdf" target="_blank" rel="noopener">Свидетельство о постановке на учет в налоговом органе</a></li>
-						<li><a href="https://moneyday.su/storage/media/37/svidetelstvo_na_tovarnyy_znak.pdf" target="_blank" rel="noopener">Свидетельство на товарный знак</a></li>
-						<li><a href="https://moneyday.su/storage/media/41/ustav_ooo_mkk_md.pdf" target="_blank" rel="noopener">Устав ООО МКК МД</a></li>
-					</ol>
-
-					<h3>Архив</h3>
-					<ol>
-						<li><a href="https://moneyday.su/storage/media/36/svidetelstvo_o_vnesenii_svedeniy_v_gosudarstvennyy_reestr_mfo.pdf" target="_blank" rel="noopener">Свидетельство о внесении сведений в государственный реестр МФО</a></li>
-						<li><a href="https://moneyday.su/storage/media/34/svidetelstvo_o_chlenstve_v_sro.pdf" target="_blank" rel="noopener">Свидетельство о членстве в СРО</a></li>
-						<li><a href="https://moneyday.su/storage/media/187/spisok_uchastnikov_i_lits_pod_kontrolem_ili_znachitelnym_vliyaniem_kotoryh_nahoditsya_ooo_mkk_md.pdf" target="_blank" rel="noopener">Список участников и лиц, под контролем или значительным влиянием которых находится ООО МКК МД</a></li>
-						<li><a href="https://moneyday.su/storage/media/32/shema_vzaimosvyazi_mkk_i_lits_okazyvayuschih_suschestvennoe_pryamoe_ili_kosvennoe_vliyanie_na_resheniya_prinimaemye_organizatsiyami_upravleniya_ooo_mkk_md.doc" target="_blank" rel="noopener">Схема взаимосвязи МКК и лиц, оказывающих существенное (прямое или косвенное) влияние на решения, принимаемые организациями управления ООО МКК МД</a></li>
-						<li><a href="https://moneyday.su/storage/media/185/svedeniya_ob_uchreditelyah_ooo_mkk_md.pdf" target="_blank" rel="noopener">Сведения об учредителях ООО МКК МД</a></li>
-						<li><a href="https://moneyday.su/storage/media/994019/informatsiya_ob_usloviyah_predostavleniya_ispolzovaniya_i_vozvrata_potrebitelskogo_zayma_ot_01072026g.pdf" target="_blank" rel="noopener">Информация об условиях предоставления, использования и возврата потребительского займа от 01.07.2026г.</a></li>
-						<li><a href="https://moneyday.su/storage/media/1080448/prilozhenie_k_informatsii_ob_usloviyah_predostavleniya_zaymov_psk_ot_01072026g.pdf" target="_blank" rel="noopener">Приложение к информации об условиях предоставления займов (ПСК) от 01.07.2026г</a></li>
-						<li><a href="https://moneyday.su/storage/media/545473/pravila_predostavleniya_zaymov_ot_10042025.pdf" target="_blank" rel="noopener">Правила предоставления займов от 10.04.2025</a></li>
-						<li><a href="https://moneyday.su/storage/media/842278/informatsiya_o_poryadke_predostavleniya_finansovyh_uslug_ot_01042026.pdf" target="_blank" rel="noopener">Информация о порядке предоставления финансовых услуг от 01.04.2026</a></li>
-						<li><a href="https://moneyday.su/storage/media/125862/trebovaniya_i_rekomendatsii_k_soderzhaniyu_obraschenii_poluchatelei_finansovyh_uslug_red_01072024_g.pdf" target="_blank" rel="noopener">Требования и рекомендации к содержанию обращений получателей финансовых услуг, ред. 01.07.2024 г.</a></li>
-						<li><a href="https://moneyday.su/storage/media/52/informatsiya_o_prave_potrebiteley_finansovyh_uslug_na_napravlenie_obrascheniya_finansovomu_upolnomochennomu.doc" target="_blank" rel="noopener">Информация о праве потребителей финансовых услуг на направление обращения финансовому уполномоченному</a></li>
-						<li><a href="https://moneyday.su/storage/media/40/polozhenie_ob_antikorruptsionnoy_politike.pdf" target="_blank" rel="noopener">Положение об антикоррупционной политике</a></li>
-						<li><a href="https://moneyday.su/storage/media/172/politika_konfidentsialnosti.pdf" target="_blank" rel="noopener">Политика конфиденциальности</a></li>
-						<li><a href="https://moneyday.su/storage/media/1279050/obschie_usloviya_dogovora_potrebitelskogo_zayma_s_limitom_kreditovaniya_01112026.pdf" target="_blank" rel="noopener">Общие условия договора потребительского займа с лимитом кредитования 01.11.2026</a></li>
-						<li><a href="https://moneyday.su/storage/media/173/politika_v_otnoshenii_obrabotki_personalnyh_dannyh.pdf" target="_blank" rel="noopener">Политика в отношении обработки персональных данных</a></li>
-						<li><a href="https://moneyday.su/storage/media/1279042/obschie_usloviya_dogovora_zayma_dlya_platelschikov_naloga_na_professionalnyy_dohod_01112026.pdf" target="_blank" rel="noopener">Общие условия договора займа для плательщиков налога на профессиональный доход 01.11.2026</a></li>
-						<li><a href="https://moneyday.su/storage/media/1279041/obschie_usloviya_dogovora_potrebitelskogo_zayma_01112026.pdf" target="_blank" rel="noopener">Общие условия договора потребительского займа 01.11.2026</a></li>
-						<li><a href="https://moneyday.su/storage/media/842270/informatsiya_ob_usloviyah_predostavleniya_ispolzovaniya_i_vozvrata_potrebitelskogo_zayma_ot_01042026g.pdf" target="_blank" rel="noopener">Информация об условиях предоставления, использования и возврата потребительского займа от 01.04.2026г.</a></li>
-						<li><a href="https://moneyday.su/storage/media/842274/prilozhenie_k_informatsii_ob_usloviyah_predostavleniya_psk_ot_01042026.pdf" target="_blank" rel="noopener">Приложение к информации об условиях предоставления (ПСК) от 01.04.2026</a></li>
-						<li><a href="https://moneyday.su/storage/media/602238/informatsiya_ob_usloviyah_predostavleniya_ispolzovaniya_i_vozvrata_potrebitelskogo_zayma_ot_26112025g.pdf" target="_blank" rel="noopener">Информация об условиях предоставления, использования и возврата потребительского займа от 26.11.2025г.</a></li>
-						<li><a href="https://moneyday.su/storage/media/545493/informatsiya_ob_usloviyah_predostavleniya_ispolzovaniya_i_vozvrata_potrebitelskogo_zayma.pdf" target="_blank" rel="noopener">Информация об условиях предоставления, использования и возврата потребительского займа</a></li>
-						<li><a href="https://moneyday.su/storage/media/767010/obschie_usloviya_dogovora_zayma_dlya_platelschikov_naloga_na_professionalnyy_dohod_ot_230326.pdf" target="_blank" rel="noopener">Общие условия договора займа для плательщиков налога на профессиональный доход от 23.03.26</a></li>
-						<li><a href="https://moneyday.su/storage/media/188000/obrazets_dogovora_mikrozayma.doc" target="_blank" rel="noopener">Образец договора микрозайма 05.09.2024</a></li>
-						<li><a href="https://moneyday.su/storage/media/580154/obschie_usloviya_dogovora_potrebitelskogo_zayma_ot_26112025.pdf" target="_blank" rel="noopener">Общие условия договора потребительского займа от 26.11.2025</a></li>
-						<li><a href="https://moneyday.su/storage/media/371854/informatsiya_o_poryadke_predostavleniya_finansovyh_uslug_ot_10042025.pdf" target="_blank" rel="noopener">Информация о порядке предоставления финансовых услуг от 10.04.2025</a></li>
-						<li><a href="https://moneyday.su/storage/media/767011/obschie_usloviya_dogovora_zayma_ot_23032026.pdf" target="_blank" rel="noopener">Общие условия договора займа от 23.03.2026</a></li>
-						<li><a href="https://moneyday.su/storage/media/460938/obschie_usloviya_dogovora_potrebitelskogo_zayma_red_01072025.pdf" target="_blank" rel="noopener">Общие условия договора потребительского займа, 02.07.2025</a></li>
-						<li><a href="https://moneyday.su/storage/media/101803/informatsiya_ob_usloviyah_predostavleniya_ispolzovaniya_i_vozvrata_potrebitelskogo_zayma_03052024_g.pdf" target="_blank" rel="noopener">Информация об условиях предоставления, использования и возврата потребительского займа, 03.05.2024 г.</a></li>
-						<li><a href="https://moneyday.su/storage/media/1215610/obschie_usloviya_dogovora_s_limitom_kreditovaniya.pdf" target="_blank" rel="noopener">Общие условия договора с лимитом кредитования</a></li>
-						<li><a href="https://moneyday.su/storage/media/602237/informatsiya_o_poryadke_predostavleniya_finansovyh_uslug_ot_26112025.pdf" target="_blank" rel="noopener">Информация о порядке предоставления финансовых услуг от 26.11.2025</a></li>
-						<li><a href="https://moneyday.su/storage/media/268831/pamyatka_po_kreditnym_kanikulam_voennosluzhaschim_i_chlenam_ih_semey_13012025.pdf" target="_blank" rel="noopener">Памятка по кредитным каникулам военнослужащим и членам их семей 13.01.2025</a></li>
-						<li><a href="https://moneyday.su/storage/media/20692/arhivnye_redaktsii_dokumentov_ch1.7z" target="_blank" rel="noopener">Архивные редакции документов ч.1</a></li>
-						<li><a href="https://moneyday.su/storage/media/20691/arhivnye_redaktsii_dokumentov_ch2.7z" target="_blank" rel="noopener">Архивные редакции документов ч.2</a></li>
-						<li><a href="https://moneyday.su/storage/media/61055/arhivnye_redaktsii_dokumentov_ch3.zip" target="_blank" rel="noopener">Архивные редакции документов ч.3</a></li>
-						<li><a href="https://moneyday.su/storage/media/125867/arhivnye_redaktsii_dokumentov_ch4.zip" target="_blank" rel="noopener">Архивные редакции документов ч.4</a></li>
-						<li><a href="https://moneyday.su/storage/media/187974/arhivnye_dokumenty_ch5.zip" target="_blank" rel="noopener">Архивные документы ч.5</a></li>
-						<li><a href="https://moneyday.su/storage/media/470320/arhivnye_dokumenty_ch6.zip" target="_blank" rel="noopener">Архивные документы ч.6</a></li>
-						<li><a href="https://moneyday.su/storage/media/461133/arhivnye_dokumenty_ch7.zip" target="_blank" rel="noopener">Архивные документы ч.7</a></li>
-					</ol>
-				</section>
-
-				<!-- 5. Реквизиты и контакты -->
-				<section id="contacts" class="block" aria-label="Реквизиты и контакты">
-					<h2>Реквизиты и контакты</h2>
-					<table class="props">
-						<tbody>
-							<tr><td>Полное наименование</td><td>Общество с ограниченной ответственностью Микрокредитная компания «МАНИДЭЙ»</td></tr>
-							<tr><td>Сокращённое наименование</td><td>ООО МКК «МД»</td></tr>
-							<tr><td>ИНН / ОГРН / КПП / ОКПО</td><td>4205387412 · 1204200002412 · 420501001 · 43451204</td></tr>
-							<tr><td>Рег. № в реестре МФО</td><td>2004132009566 (внесена 20.03.2020)</td></tr>
-							<tr><td>Юридический адрес</td><td>650000, Кемеровская обл. — Кузбасс, г. Кемерово, ул. 50 лет Октября, стр. 11, офис 7</td></tr>
-							<tr><td>Генеральный директор</td><td>Стержанов Алексей Евгеньевич (с 10.02.2020)</td></tr>
-							<tr><td>Телефон</td><td>8 (800) 700-11-05</td></tr>
-							<tr><td>Email</td><td>call@moneyday.su</td></tr>
-							<tr><td>Банк</td><td>ПАО «Сбербанк России»</td></tr>
-							<tr><td>БИК / р/с / кор/с</td><td>043207612 · 40701810726000000193 · 30101810200000000612</td></tr>
-							<tr><td>СРО</td><td>Союз «Микрофинансовый Альянс „Институты развития малого и среднего бизнеса“», № 05 20 041 42 1354 от 28.05.2020</td></tr>
-						</tbody>
-					</table>
-				</section>
-
-				<!-- 7. Ссылки на регулятора -->
-				<section id="regulator" class="block" aria-label="Ссылки на регулятора">
-					<h2>Ссылки на регулятора</h2>
-					<ul>
-						<li>
-							Банк России — <a href="https://cbr.ru/" rel="noopener" target="_blank">интернет-приёмная</a>,
-							<a href="https://cbr.ru/finorg/foinfo/?ogrn=1204200002412" rel="noopener" target="_blank">государственный реестр МФО</a>,
-							раздел <a href="https://cbr.ru/" rel="noopener" target="_blank">«Решения Банка России»</a>.
-						</li>
-						<li>
-							Финансовый уполномоченный — <a href="https://finombudsman.ru/" rel="noopener" target="_blank">finombudsman.ru</a>.
-						</li>
-						<li>
-							СРО — Союз «Микрофинансовый Альянс „Институты развития малого и среднего бизнеса“».
-						</li>
-						<li>
-							ФССП России — <a href="https://fssp.gov.ru/" rel="noopener" target="_blank">fssp.gov.ru</a> (вопросы исполнительного производства).
-						</li>
-					</ul>
-				</section>
-			</div>
-		</main>
-
-		<footer class="site">
-			<div class="wrap">
-				<div class="disclaimer">
-					ООО МКК «МАНИДЭЙ» · ОГРН 1204200002412 · ИНН 4205387412 · тел. 8 (800) 700-11-05 · call@moneyday.su
-				</div>
-				<div>
-					Информационный сайт. Не является публичной офертой.
-				</div>
-			</div>
-		</footer>
-	</body>
-</html>
+	<!-- 7. Ссылки на регулятора -->
+	<section id="regulator" class="block" aria-label="Ссылки на регулятора">
+		<h2>Ссылки на регулятора</h2>
+		<ul>
+			<li>
+				Банк России — <a href="https://cbr.ru/" rel="noopener" target="_blank">интернет-приёмная</a>,
+				<a href="https://cbr.ru/finorg/foinfo/?ogrn=1204200002412" rel="noopener" target="_blank">государственный реестр МФО</a>,
+				раздел <a href="https://cbr.ru/" rel="noopener" target="_blank">«Решения Банка России»</a>.
+			</li>
+			<li>
+				Финансовый уполномоченный — <a href="https://finombudsman.ru/" rel="noopener" target="_blank">finombudsman.ru</a>.
+			</li>
+			<li>
+				СРО — Союз «Микрофинансовый Альянс „Институты развития малого и среднего бизнеса“».
+			</li>
+			<li>
+				ФССП России — <a href="https://fssp.gov.ru/" rel="noopener" target="_blank">fssp.gov.ru</a> (вопросы исполнительного производства).
+			</li>
+		</ul>
+	</section>
+</BaseLayout>

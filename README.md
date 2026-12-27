@@ -1,43 +1,68 @@
-# Astro Starter Kit: Minimal
+# ООО МКК «МАНИДЭЙ» — информационный сайт
+
+Одностраничный сайт после исключения компании из государственного реестра МФО.
+Стек: **Astro** (статическая генерация), чистый HTML/CSS + минимум JS.
+
+## Требования
+
+- **Node.js ≥ 22.23.4** (для Astro 7) или **22.x** (для Astro 5, используется здесь)
+- npm (ставится вместе с Node)
+
+## Установка
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Разработка
 
-## 🚀 Project Structure
+Локальный dev-сервер с hot-reload:
 
-Inside of your Astro project, you'll see the following folders and files:
+```sh
+npm run dev
+```
+
+Открыть: <http://localhost:4321>
+
+## Сборка
+
+Продакшн-сборка в папку `dist/`:
+
+```sh
+npm run build
+```
+
+## Предпросмотр сборки
+
+Локальный сервер поверх собранного `dist/`:
+
+```sh
+npm run preview
+```
+
+## Структура проекта
 
 ```text
 /
-├── public/
+├── public/              # статика (favicon и пр.)
 ├── src/
 │   └── pages/
-│       └── index.astro
-└── package.json
+│       └── index.astro  # единственная страница (все 7 блоков + стили + JS)
+├── astro.config.mjs     # конфигурация Astro
+├── package.json
+└── tsconfig.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Вся вёрстка, стили и скрипты — в одном файле `src/pages/index.astro`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Прочие команды
 
-Any static assets, like images, can be placed in the `public/` directory.
+```sh
+npm run astro -- --help   # справка по Astro CLI
+```
 
-## 🧞 Commands
+## Примечания
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Версия Astro — 5.x (системный Node 22.23.1 не поддерживает Astro 7, требующий ≥ 22.23.4).
+- Формы (ЛК и обращение) — статичные заглушки с клиентской валидацией, без бэкенда.
+- PDF-документы пока не прикреплены.

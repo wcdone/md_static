@@ -9,38 +9,78 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 		{ href: "/", label: "Главная" },
 		{ href: "/#docs", label: "Документы" },
 		{ href: "/#contacts", label: "Контакты" },
+		{ href: "https://lk.moneyday.su", label: "Личный кабинет" },
 	]}
 >
-	<section class="block" aria-label="Способы погашения займа">
-		<h1>Способы погашения займа</h1>
+	<!-- Заголовок + быстрый вход в ЛК -->
+	<section class="pay-hero">
+		<div>
+			<h1>Способы погашения займа</h1>
+			<p>
+				Выберите удобный способ оплаты. Быстрее всего — онлайн через личный кабинет:
+				нужны только номер телефона и дата рождения.
+			</p>
+		</div>
+		<div class="pay-hero__actions">
+			<a class="btn" href="https://lk.moneyday.su" rel="noopener" target="_blank">
+				Перейти в личный кабинет
+			</a>
+			<span class="note">Оплата банковской картой онлайн</span>
+		</div>
+	</section>
 
-		<h3>В личном кабинете</h3>
-		<p>
-			Перейдите в личный кабинет, введите номер телефона и дату рождения.
-			Оплачивайте с вашей банковской карты.
-		</p>
+	<!-- Способы -->
+	<div class="pay-grid">
+		<section class="pay-card">
+			<span class="pay-card__num">01</span>
+			<h2>В личном кабинете</h2>
+			<p>
+				Перейдите в личный кабинет, введите номер телефона и дату рождения.
+				Оплачивайте с вашей банковской карты.
+			</p>
+			<a class="btn" href="https://lk.moneyday.su" rel="noopener" target="_blank">
+				Оплатить онлайн
+			</a>
+		</section>
 
-		<h3>В офисе компании</h3>
-		<p>
-			Через кассу в ближайшем офисе компании (по займам, выданным наличными).
-			Для оплаты нужен только номер договора и паспорт. Без комиссии, мгновенное зачисление.
-		</p>
+		<section class="pay-card">
+			<span class="pay-card__num">02</span>
+			<h2>В офисе компании</h2>
+			<p>
+				Через кассу в ближайшем офисе компании (по займам, выданным наличными).
+				Для оплаты нужен только номер договора и паспорт.
+			</p>
+			<ul>
+				<li>Без комиссии</li>
+				<li>Мгновенное зачисление</li>
+			</ul>
+		</section>
 
-		<h3>Отделение Почты РФ</h3>
-		<p>
-			Скачайте и заполните бланк, оплатите через отделение Почты РФ, затем
-			отправьте письмо на <a href="mailto:call@moneyday.su">call@moneyday.su</a>:
-		</p>
-		<ul>
-			<li>квитанцию об оплате;</li>
-			<li>ФИО заёмщика;</li>
-			<li>№ договора займа;</li>
-			<li>дату получения займа.</li>
-		</ul>
+		<section class="pay-card">
+			<span class="pay-card__num">03</span>
+			<h2>Отделение Почты РФ</h2>
+			<p>
+				Скачайте и заполните бланк, оплатите через отделение Почты РФ, затем
+				отправьте письмо на <a href="mailto:call@moneyday.su">call@moneyday.su</a>:
+			</p>
+			<ul>
+				<li>квитанцию об оплате;</li>
+				<li>ФИО заёмщика;</li>
+				<li>№ договора займа;</li>
+				<li>дату получения займа.</li>
+			</ul>
+		</section>
+	</div>
 
-		<h3>Досрочное погашение</h3>
+	<!-- Досрочное погашение -->
+	<section class="block pay-early">
+		<h2>Досрочное погашение</h2>
 		<p>Досрочное погашение — без штрафов и комиссий со стороны Общества.</p>
+	</section>
 
+	<!-- Примечание о комиссиях -->
+	<section class="block">
+		<h2>О комиссиях и сроках зачисления</h2>
 		<p class="note">
 			Без комиссии погасить займ можно в любом офисе компании и в отделении
 			Почты России по специальному бланку. При оплате через терминалы, банковским
@@ -50,3 +90,82 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 		</p>
 	</section>
 </BaseLayout>
+
+<style>
+	.pay-hero {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		flex-wrap: wrap;
+		background: #edf5fa;
+		border: 1px solid var(--accent);
+		border-left: 4px solid var(--accent);
+		border-radius: var(--radius);
+		padding: 24px;
+		margin-bottom: 20px;
+	}
+	.pay-hero h1 {
+		margin: 0 0 10px;
+		font-size: 1.5rem;
+		color: var(--heading);
+	}
+	.pay-hero p {
+		margin: 0;
+		max-width: 520px;
+	}
+	.pay-hero__actions {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		align-items: flex-start;
+	}
+
+	.pay-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 16px;
+		margin-bottom: 20px;
+	}
+	@media (max-width: 760px) {
+		.pay-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+	.pay-card {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		padding: 20px;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+	.pay-card__num {
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		color: var(--accent);
+	}
+	.pay-card h2 {
+		margin: 0;
+		font-size: 1.12rem;
+		color: var(--heading);
+	}
+	.pay-card p {
+		margin: 0;
+		font-size: 0.94rem;
+	}
+	.pay-card ul {
+		margin: 0;
+		padding-left: 18px;
+		font-size: 0.94rem;
+	}
+	.pay-card .btn {
+		margin-top: auto;
+		align-self: flex-start;
+	}
+	.pay-early {
+		border-left: 4px solid var(--accent);
+	}
+</style>

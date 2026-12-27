@@ -1,0 +1,581 @@
+---
+---
+
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta
+			name="description"
+			content="ООО МКК «МАНИДЭЙ» — информационный сайт после исключения из государственного реестра МФО. Способы погашения займа, документы, реквизиты и контакты."
+		/>
+		<title>ООО МКК «МАНИДЭЙ» — информация для заёмщиков</title>
+		<style>
+			:root {
+				--bg: #f4f5f7;
+				--surface: #ffffff;
+				--text: #1c2733;
+				--muted: #5b6b7c;
+				--border: #dde3ea;
+				--accent: #0b5cad;
+				--accent-dark: #084a8f;
+				--warn-bg: #fff6e5;
+				--warn-border: #f0c46b;
+				--warn-text: #7a5310;
+				--danger: #b3261e;
+				--radius: 10px;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html {
+				scroll-behavior: smooth;
+				scroll-padding-top: 72px;
+			}
+			body {
+				margin: 0;
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+					"Helvetica Neue", Arial, sans-serif;
+				background: var(--bg);
+				color: var(--text);
+				line-height: 1.55;
+				font-size: 16px;
+			}
+			a {
+				color: var(--accent);
+			}
+			.wrap {
+				max-width: 960px;
+				margin: 0 auto;
+				padding: 0 16px;
+			}
+
+			/* Шапка */
+			header.site {
+				position: sticky;
+				top: 0;
+				z-index: 10;
+				background: var(--surface);
+				border-bottom: 1px solid var(--border);
+			}
+			header.site .bar {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+				padding: 12px 0;
+			}
+			header.site .name {
+				font-weight: 700;
+				font-size: 1.05rem;
+				line-height: 1.25;
+			}
+			nav.top {
+				display: flex;
+				gap: 14px;
+				flex-wrap: wrap;
+				font-size: 0.9rem;
+			}
+			nav.top a {
+				text-decoration: none;
+				color: var(--muted);
+				white-space: nowrap;
+			}
+			nav.top a:hover {
+				color: var(--accent);
+			}
+
+			main {
+				padding: 24px 0 48px;
+			}
+
+			/* Блоки */
+			section.block {
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: var(--radius);
+				padding: 22px 22px;
+				margin-bottom: 20px;
+			}
+			section.block h2 {
+				margin: 0 0 14px;
+				font-size: 1.3rem;
+				line-height: 1.3;
+			}
+			section.block h3 {
+				font-size: 1.02rem;
+				margin: 16px 0 8px;
+			}
+			section.block p {
+				margin: 0 0 10px;
+			}
+			section.block ul,
+			section.block ol {
+				margin: 0 0 10px;
+				padding-left: 20px;
+			}
+			section.block li {
+				margin-bottom: 6px;
+			}
+
+			/* Уведомление */
+			.notice {
+				background: var(--warn-bg);
+				border: 1px solid var(--warn-border);
+				border-radius: var(--radius);
+				padding: 22px;
+				margin-bottom: 20px;
+			}
+			.notice .tag {
+				display: inline-block;
+				font-size: 0.78rem;
+				font-weight: 700;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				color: var(--warn-text);
+				border: 1px solid var(--warn-border);
+				border-radius: 6px;
+				padding: 3px 8px;
+				margin-bottom: 10px;
+				background: #fff;
+			}
+			.notice h1 {
+				margin: 0 0 12px;
+				font-size: 1.45rem;
+				line-height: 1.3;
+			}
+			.notice .date {
+				font-weight: 600;
+			}
+
+			table.props {
+				width: 100%;
+				border-collapse: collapse;
+				font-size: 0.95rem;
+			}
+			table.props td,
+			table.props th {
+				text-align: left;
+				padding: 8px 10px;
+				border-bottom: 1px solid var(--border);
+				vertical-align: top;
+			}
+			table.props tr:last-child td {
+				border-bottom: none;
+			}
+			table.props td:first-child {
+				color: var(--muted);
+				width: 42%;
+			}
+
+			/* Формы */
+			.form-grid {
+				display: grid;
+				grid-template-columns: 1fr;
+				gap: 12px;
+			}
+			@media (min-width: 600px) {
+				.form-grid.two {
+					grid-template-columns: 1fr 1fr;
+				}
+			}
+			.field {
+				display: flex;
+				flex-direction: column;
+				gap: 5px;
+			}
+			.field label {
+				font-size: 0.9rem;
+				font-weight: 600;
+			}
+			.field input,
+			.field textarea {
+				font: inherit;
+				padding: 9px 11px;
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				background: #fff;
+				color: var(--text);
+				width: 100%;
+			}
+			.field input:focus,
+			.field textarea:focus {
+				outline: 2px solid var(--accent);
+				outline-offset: -1px;
+				border-color: var(--accent);
+			}
+			.field .err {
+				color: var(--danger);
+				font-size: 0.82rem;
+				display: none;
+			}
+			.field.invalid input,
+			.field.invalid textarea {
+				border-color: var(--danger);
+			}
+			.field.invalid .err {
+				display: block;
+			}
+			button.btn {
+				font: inherit;
+				font-weight: 600;
+				cursor: pointer;
+				border: 1px solid var(--accent);
+				background: var(--accent);
+				color: #fff;
+				border-radius: 8px;
+				padding: 10px 18px;
+				transition: background 0.15s;
+			}
+			button.btn:hover {
+				background: var(--accent-dark);
+			}
+			button.btn.secondary {
+				background: #fff;
+				color: var(--accent);
+			}
+			button.btn.secondary:hover {
+				background: #eef4fb;
+			}
+			.form-actions {
+				display: flex;
+				gap: 10px;
+				flex-wrap: wrap;
+				margin-top: 6px;
+			}
+			.note {
+				font-size: 0.85rem;
+				color: var(--muted);
+			}
+			.consent {
+				display: flex;
+				gap: 8px;
+				align-items: flex-start;
+				font-size: 0.88rem;
+			}
+			.consent input {
+				margin-top: 3px;
+			}
+			.form-ok {
+				display: none;
+				margin-top: 12px;
+				padding: 10px 12px;
+				border-radius: 8px;
+				background: #e8f5e9;
+				border: 1px solid #a5d6a7;
+				color: #1b5e20;
+				font-size: 0.92rem;
+			}
+
+			footer.site {
+				border-top: 1px solid var(--border);
+				padding: 20px 0 32px;
+				font-size: 0.85rem;
+				color: var(--muted);
+			}
+			footer.site .disclaimer {
+				margin-bottom: 8px;
+			}
+		</style>
+	</head>
+	<body>
+		<header class="site">
+			<div class="wrap bar">
+				<div class="name">ООО МКК «МАНИДЭЙ»</div>
+				<nav class="top" aria-label="Навигация по странице">
+					<a href="#notice">Уведомление</a>
+					<a href="#repay">Погашение</a>
+					<a href="#lk">Личный кабинет</a>
+					<a href="#docs">Документы</a>
+					<a href="#contacts">Контакты</a>
+					<a href="#appeal">Обращение</a>
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<div class="wrap">
+				<!-- 1. Уведомление об исключении -->
+				<section id="notice" class="notice" aria-label="Уведомление об исключении из реестра">
+					<span class="tag">Уведомление</span>
+					<h1>Об исключении из государственного реестра микрофинансовых организаций</h1>
+					<p>
+						Общество с ограниченной ответственностью Микрокредитная компания
+						«МАНИДЭЙ» самостоятельно подало заявление об исключении сведений
+						о себе из государственного реестра микрофинансовых организаций.
+					</p>
+					<p>
+						<span class="date">24.12.2026</span> Банк России на основании
+						заявления принял решение исключить сведения об ООО МКК «МАНИДЭЙ»
+						(ОГРН 1204200002412) из государственного реестра МФО.
+					</p>
+					<p>
+						Решение Банка России опубликовано на официальном сайте Центрального
+						банка в разделе «Решения Банка России»:
+						<a href="https://cbr.ru/" rel="noopener" target="_blank">cbr.ru</a>.
+					</p>
+					<h3>Справочно: цепочка решений Банка России</h3>
+					<ul>
+						<li><strong>03.12.2026</strong> — предписание № 44-4-2/9031 об ограничении выдачи займов с 05.12.2026;</li>
+						<li><strong>15.12.2026</strong> — предписание отменено;</li>
+						<li><strong>24.12.2026</strong> — исключение из реестра по заявлению организации.</li>
+					</ul>
+				</section>
+
+				<!-- 2. Способы погашения займа -->
+				<section id="repay" class="block" aria-label="Способы погашения займа">
+					<h2>Способы погашения займа</h2>
+					<ul>
+						<li>Наличными денежными средствами в офисе компании.</li>
+						<li>Банковский перевод / через Систему быстрых платежей (СБП).</li>
+						<li>Досрочное погашение — без штрафов и комиссий со стороны Общества.</li>
+					</ul>
+				</section>
+
+				<!-- 3. Вход в личный кабинет -->
+				<section id="lk" class="block" aria-label="Вход в личный кабинет">
+					<h2>Вход в личный кабинет</h2>
+					<form id="lk-form" novalidate>
+						<div class="form-grid two">
+							<div class="field" data-name="phone">
+								<label for="lk-phone">Телефон</label>
+								<input id="lk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" />
+								<span class="err">Укажите телефон в формате +7XXXXXXXXXX</span>
+							</div>
+							<div class="field" data-name="password">
+								<label for="lk-password">Пароль</label>
+								<input id="lk-password" name="password" type="password" autocomplete="current-password" />
+								<span class="err">Введите пароль</span>
+							</div>
+						</div>
+						<div class="form-actions">
+							<button type="submit" class="btn">Войти</button>
+							<button type="button" class="btn secondary" data-reset="lk-form">Забыли пароль?</button>
+							<button type="button" class="btn secondary" data-reset="lk-form">Регистрация</button>
+						</div>
+						<div class="form-ok" data-ok="lk-form">
+							Форма входа находится в режиме заглушки: авторизация временно недоступна.
+							По вопросам доступа обратитесь по телефону 8 (800) 700-11-05.
+						</div>
+					</form>
+				</section>
+
+				<!-- 4. Документы -->
+				<section id="docs" class="block" aria-label="Документы">
+					<h2>Документы</h2>
+					<ol>
+						<li>Оферта на заключение договора потребительского займа</li>
+						<li>Правила предоставления займов</li>
+						<li>Информация о праве обращения к финансовому уполномоченному</li>
+						<li>Информация о порядке предоставления финансовых услуг и работы с обращениями</li>
+						<li>Информация о лицах, оказывающих существенное (прямое/косвенное) влияние</li>
+						<li>Федеральный закон от 21.12.2013 № 353-ФЗ «О потребительском кредите (займе)»</li>
+						<li>Федеральный закон от 02.07.2010 № 151-ФЗ «О микрофинансовой деятельности и микрофинансовых организациях»</li>
+						<li>Устав ООО МКК «МД»</li>
+						<li>Уведомление о расчёте ПДН</li>
+						<li>Требования и рекомендации к содержанию обращений</li>
+						<li>Схема взаимосвязи МКК и лиц, оказывающих существенное влияние</li>
+						<li>Список участников и лиц под контролем/влиянием</li>
+						<li>Свидетельство о членстве в СРО</li>
+						<li>Свидетельство о постановке на учёт в налоговом органе</li>
+						<li>Свидетельство о внесении сведений в государственный реестр МФО</li>
+						<li>Свидетельство на товарный знак</li>
+						<li>Сведения об учредителях ООО МКК «МД»</li>
+						<li>Рекомендации по защите информации (ПОД/ФТ)</li>
+						<li>Положение об антикоррупционной политике</li>
+						<li>Политика конфиденциальности</li>
+					</ol>
+					<h3>Дополнительно</h3>
+					<ul>
+						<li>Политика в отношении обработки персональных данных</li>
+						<li>Базовый стандарт защиты прав и интересов физических и юридических лиц</li>
+						<li>Информация об условиях предоставления, использования и возврата займа</li>
+					</ul>
+					<p class="note">
+						PDF-версии документов будут опубликованы в ближайшее время.
+					</p>
+				</section>
+
+				<!-- 5. Реквизиты и контакты -->
+				<section id="contacts" class="block" aria-label="Реквизиты и контакты">
+					<h2>Реквизиты и контакты</h2>
+					<table class="props">
+						<tbody>
+							<tr><td>Полное наименование</td><td>Общество с ограниченной ответственностью Микрокредитная компания «МАНИДЭЙ»</td></tr>
+							<tr><td>Сокращённое наименование</td><td>ООО МКК «МД»</td></tr>
+							<tr><td>ИНН / ОГРН / КПП / ОКПО</td><td>4205387412 · 1204200002412 · 420501001 · 43451204</td></tr>
+							<tr><td>Рег. № в реестре МФО</td><td>2004132009566 (внесена 20.03.2020)</td></tr>
+							<tr><td>Юридический адрес</td><td>650000, Кемеровская обл. — Кузбасс, г. Кемерово, ул. 50 лет Октября, стр. 11, офис 7</td></tr>
+							<tr><td>Генеральный директор</td><td>Стержанов Алексей Евгеньевич (с 10.02.2020)</td></tr>
+							<tr><td>Телефон</td><td>8 (800) 700-11-05</td></tr>
+							<tr><td>Email</td><td>call@moneyday.su</td></tr>
+							<tr><td>Банк</td><td>ПАО «Сбербанк России»</td></tr>
+							<tr><td>БИК / р/с / кор/с</td><td>043207612 · 40701810726000000193 · 30101810200000000612</td></tr>
+							<tr><td>СРО</td><td>Союз «Микрофинансовый Альянс „Институты развития малого и среднего бизнеса“», № 05 20 041 42 1354 от 28.05.2020</td></tr>
+						</tbody>
+					</table>
+				</section>
+
+				<!-- 6. Форма обращения/жалобы -->
+				<section id="appeal" class="block" aria-label="Форма обращения или жалобы">
+					<h2>Форма обращения / жалобы</h2>
+					<p class="note">
+						Срок и порядок рассмотрения обращений определены документом
+						«Информация о порядке предоставления финансовых услуг и работы с обращениями»
+						(см. раздел «Документы»).
+					</p>
+					<form id="appeal-form" novalidate>
+						<div class="form-grid two">
+							<div class="field" data-name="fio">
+								<label for="a-fio">ФИО</label>
+								<input id="a-fio" name="fio" type="text" autocomplete="name" />
+								<span class="err">Укажите фамилию, имя и отчество</span>
+							</div>
+							<div class="field" data-name="contract">
+								<label for="a-contract">Номер договора</label>
+								<input id="a-contract" name="contract" type="text" />
+								<span class="err">Укажите номер договора займа</span>
+							</div>
+							<div class="field" data-name="contact">
+								<label for="a-contact">Телефон или email</label>
+								<input id="a-contact" name="contact" type="text" />
+								<span class="err">Укажите контакт для связи</span>
+							</div>
+						</div>
+						<div class="field" data-name="text" style="margin-top: 12px;">
+							<label for="a-text">Текст обращения</label>
+							<textarea id="a-text" name="text" rows="5" placeholder="Опишите суть обращения или жалобы"></textarea>
+							<span class="err">Введите текст обращения</span>
+						</div>
+						<label class="consent" style="margin-top: 12px;">
+							<input type="checkbox" name="consent" />
+							<span>Я даю согласие на обработку персональных данных</span>
+						</label>
+						<div class="form-actions">
+							<button type="submit" class="btn">Отправить обращение</button>
+						</div>
+						<div class="form-ok" data-ok="appeal-form">
+							Обращение принято (режим заглушки). Для гарантированной доставки
+							направьте обращение на email call@moneyday.su.
+						</div>
+					</form>
+				</section>
+
+				<!-- 7. Ссылки на регулятора -->
+				<section id="regulator" class="block" aria-label="Ссылки на регулятора">
+					<h2>Ссылки на регулятора</h2>
+					<ul>
+						<li>
+							Банк России — <a href="https://cbr.ru/" rel="noopener" target="_blank">интернет-приёмная</a>,
+							<a href="https://cbr.ru/" rel="noopener" target="_blank">государственный реестр МФО</a>,
+							раздел <a href="https://cbr.ru/" rel="noopener" target="_blank">«Решения Банка России»</a>.
+						</li>
+						<li>
+							Финансовый уполномоченный — <a href="https://finombudsman.ru/" rel="noopener" target="_blank">finombudsman.ru</a>.
+						</li>
+						<li>
+							СРО — Союз «Микрофинансовый Альянс „Институты развития малого и среднего бизнеса“».
+						</li>
+						<li>
+							ФССП России — <a href="https://fssp.gov.ru/" rel="noopener" target="_blank">fssp.gov.ru</a> (вопросы исполнительного производства).
+						</li>
+					</ul>
+				</section>
+			</div>
+		</main>
+
+		<footer class="site">
+			<div class="wrap">
+				<div class="disclaimer">
+					ООО МКК «МАНИДЭЙ» · ОГРН 1204200002412 · ИНН 4205387412 · тел. 8 (800) 700-11-05 · call@moneyday.su
+				</div>
+				<div>
+					Информационный сайт. Не является публичной офертой.
+				</div>
+			</div>
+		</footer>
+
+		<script>
+			(function () {
+				// ЛК: кнопки "Забыли пароль?" и "Регистрация" — заглушки
+				document.querySelectorAll("[data-reset]").forEach(function (btn) {
+					btn.addEventListener("click", function () {
+						var form = document.getElementById(btn.getAttribute("data-reset"));
+						if (form) form.reset();
+						alert("Функция временно недоступна. Обратитесь по телефону 8 (800) 700-11-05.");
+					});
+				});
+
+				var phoneRe = /^\+?[0-9]{10,15}$/;
+
+				function setInvalid(field, on) {
+					field.classList.toggle("invalid", on);
+				}
+
+				function attach(formId, validate) {
+					var form = document.getElementById(formId);
+					if (!form) return;
+					form.addEventListener("submit", function (e) {
+						e.preventDefault();
+						if (validate(form)) {
+							var ok = form.querySelector('[data-ok="' + formId + '"]');
+							if (ok) ok.style.display = "block";
+							form.reset();
+							form.querySelectorAll(".invalid").forEach(function (f) {
+								f.classList.remove("invalid");
+							});
+						}
+					});
+				}
+
+				attach("lk-form", function (form) {
+					var phone = form.querySelector('[name="phone"]');
+					var password = form.querySelector('[name="password"]');
+					var valid = true;
+
+					var phoneField = phone.closest(".field");
+					var okPhone = phoneRe.test(phone.value.replace(/[\s()\-]/g, ""));
+					setInvalid(phoneField, !okPhone);
+					valid = valid && okPhone;
+
+					var passField = password.closest(".field");
+					var okPass = password.value.trim().length > 0;
+					setInvalid(passField, !okPass);
+					valid = valid && okPass;
+
+					return valid;
+				});
+
+				attach("appeal-form", function (form) {
+					var fio = form.querySelector('[name="fio"]');
+					var contract = form.querySelector('[name="contract"]');
+					var contact = form.querySelector('[name="contact"]');
+					var text = form.querySelector('[name="text"]');
+					var consent = form.querySelector('[name="consent"]');
+					var valid = true;
+
+					function check(el, ok) {
+						var f = el.closest(".field");
+						setInvalid(f, !ok);
+						return ok;
+					}
+
+					valid = check(fio, fio.value.trim().length > 0) && valid;
+					valid = check(contract, contract.value.trim().length > 0) && valid;
+					valid = check(contact, contact.value.trim().length > 0) && valid;
+					valid = check(text, text.value.trim().length > 0) && valid;
+
+					if (!consent.checked) {
+						alert("Необходимо дать согласие на обработку персональных данных.");
+						valid = false;
+					}
+
+					return valid;
+				});
+			})();
+		</script>
+	</body>
+</html>
